@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS PARACURU - Orgulho e Consciência Ambiental</title>
+    <!-- Google Fonts para estilo retrô de videojogo -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para estruturação rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos Retro 16-bit */
+        body {
+            font-family: 'VT323', monospace;
+            image-rendering: pixelated;
+            background-color: #0c0a09;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        .pixel-text {
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+        }
+
+        .pixel-title {
+            font-family: 'Press Start 2P', cursive;
+            text-shadow: 4px 4px 0px #1c1917;
+        }
+
+        /* Estilização de botões retrô com efeito de profundidade 3D pixelizada */
+        .btn-retro {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+            border-bottom: 6px solid rgba(0,0,0,0.5);
+            border-right: 6px solid rgba(0,0,0,0.5);
+            transition: all 0.05s ease;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 50;
+        }
+        .btn-retro:active {
+            border-bottom: 2px solid rgba(0,0,0,0.5);
+            border-right: 2px solid rgba(0,0,0,0.5);
+            transform: translate(4px, 4px);
+        }
+
+        /* Degradê do Pôr do Sol / Entardecer Azul e Amarelo Dourado em Paracuru */
+        .sunset-gradient {
+            background: linear-gradient(to bottom, #1e40af 0%, #3b82f6 35%, #06b6d4 60%, #eab308 85%, #f59e0b 100%);
+        }
+
+        /* Animações Retro */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes wave-move {
+            0% { transform: scaleY(1) translateY(0px); opacity: 0.85; }
+            50% { transform: scaleY(1.05) translateY(-2px); opacity: 0.98; }
+            100% { transform: scaleY(1) translateY(0px); opacity: 0.85; }
+        }
+        .animate-wave {
+            animation: wave-move 4s ease-in-out infinite;
+        }
+
+        @keyframes crab-walk {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(20px) scaleX(-1); }
+            100% { transform: translateX(0px); }
+        }
+        .animate-crab {
+            animation: crab-walk 5s ease-in-out infinite;
+        }
+
+        /* Paleta de cores pixel-art para as lixeiras */
+        .lixeira-vermelha { background-color: #dc2626; border-color: #991b1b; }
+        .lixeira-azul { background-color: #2563eb; border-color: #1e40af; }
+        .lixeira-verde { background-color: #16a34a; border-color: #166534; }
+        .lixeira-amarela { background-color: #eab308; border-color: #a16207; }
+        .lixeira-marrom { background-color: #78350f; border-color: #451a03; }
+
+        /* Estilização para barras de progresso simulando jogos antigos */
+        .progress-container {
+            background: #1c1917;
+            border: 3px solid #44403c;
+            box-shadow: inset 0px 3px 0px rgba(0,0,0,0.5);
+        }
+
+        /* Suporte para ecrãs pequenos do Android */
+        .android-scroll-container {
+            max-height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+    <!-- Container do Jogo (Simulando uma tela de Arcade / TV CRT) -->
+    <div class="relative w-full max-w-4xl bg-stone-900 border-8 border-stone-700 rounded-lg shadow-2xl overflow-hidden flex flex-col min-h-[620px] h-[92vh] max-h-[850px]">
+        
+        <!-- ================= TELA INICIAL (FIM DE TARDE EM PARACURU) ================= -->
+        <div id="screen-start" class="absolute inset-0 z-30 sunset-gradient flex flex-col justify-between p-6 transition-opacity duration-500 android-scroll-container">
+            
+            <!-- CAMADAS DE PIXEL ART DECORATIVAS -->
+            <div class="absolute inset-0 pointer-events-none select-none z-10">
+                <!-- Sol no pôr do sol dourado -->
+                <div class="absolute bottom-[28%] left-[40%] w-24 h-24 rounded-full bg-amber-200 opacity-95 blur-[1px]"></div>
+
+                <!-- Nuvens leves de entardecer -->
+                <svg class="absolute top-6 left-[12%] opacity-30" width="130" height="35" viewBox="0 0 120 40">
+                    <path d="M 10 30 H 110 V 20 H 90 V 10 H 30 V 20 H 10 Z" fill="#fef08a"/>
+                </svg>
+                <svg class="absolute top-16 right-[12%] opacity-25" width="150" height="40" viewBox="0 0 160 50">
+                    <path d="M 20 40 H 140 V 25 H 110 V 15 H 50 V 25 H 20 Z" fill="#fef08a"/>
+                </svg>
+
+                <!-- O Mar de Paracuru -->
+                <div class="absolute bottom-[12%] left-0 right-0 h-[14%] bg-blue-700 border-t-4 border-blue-400 opacity-95 animate-wave"></div>
+                <!-- Espuma branca quebrando na areia -->
+                <div class="absolute bottom-[7%] left-0 right-0 h-[6%] bg-cyan-100/80 border-t-2 border-white opacity-90"></div>
+
+                <!-- Praia de Areia Clara de Paracuru -->
+                <div class="absolute bottom-0 left-0 right-0 h-[9%] bg-amber-100 border-t-4 border-amber-200"></div>
+
+                <!-- Apenas um caranguejo animado na areia -->
+                <div class="absolute bottom-3 left-[35%] animate-crab z-20">
+                    <svg width="24" height="16" viewBox="0 0 24 16">
+                        <rect x="6" y="4" width="12" height="8" fill="#e11d48"/>
+                        <rect x="8" y="2" width="2" height="2" fill="#000"/>
+                        <rect x="14" y="2" width="2" height="2" fill="#000"/>
+                        <rect x="2" y="6" width="4" height="2" fill="#e11d48"/>
+                        <rect x="4" y="10" width="2" height="4" fill="#e11d48"/>
+                        <rect x="18" y="6" width="4" height="2" fill="#e11d48"/>
+                        <rect x="18" y="10" width="2" height="4" fill="#e11d48"/>
+                        <rect x="4" y="2" width="2" height="2" fill="#be123c"/>
+                        <rect x="18" y="2" width="2" height="2" fill="#be123c"/>
+                    </svg>
+                </div>
+
+                <!-- Farol de Paracuru Redesenhado -->
+                <div class="absolute bottom-[6%] left-[10%] z-20 w-16 h-72 flex flex-col items-center">
+                    <div class="w-0 h-0 border-l-[100px] border-l-transparent border-r-[100px] border-r-transparent border-b-[240px] border-b-yellow-100/25 absolute -top-36 pointer-events-none transform -rotate-12 origin-bottom"></div>
+                    <svg width="32" height="16" viewBox="0 0 32 16" class="block">
+                        <path d="M 2 16 L 30 16 L 16 0 Z" fill="#dc2626" stroke="#000" stroke-width="2"/>
+                    </svg>
+                    <div class="w-6 h-7 bg-amber-100 border-x-2 border-black flex justify-around relative">
+                        <div class="w-[2px] h-full bg-stone-950"></div>
+                        <div class="w-[2px] h-full bg-stone-950"></div>
+                        <div class="absolute inset-0 bg-yellow-300/40 animate-pulse"></div>
+                    </div>
+                    <div class="w-12 h-2.5 bg-stone-700 border-2 border-black rounded-sm"></div>
+                    <div class="w-8 h-10 bg-white border-x-2 border-black"></div>
+                    <div class="w-8 h-10 bg-red-600 border-x-2 border-y-2 border-black"></div>
+                    <div class="w-8 h-10 bg-white border-x-2 border-black"></div>
+                    <div class="w-8 h-10 bg-red-600 border-x-2 border-y-2 border-black"></div>
+                    <div class="w-8 h-10 bg-white border-x-2 border-black"></div>
+                    <div class="w-14 h-12 bg-stone-600 border-2 border-black rounded-t-sm"></div>
+                </div>
+            </div>
+
+            <!-- TÍTULO SOS PARACURU -->
+            <div class="text-center mt-6 z-40 relative">
+                <h1 class="pixel-title text-4xl sm:text-5xl text-yellow-300 tracking-wider animate-bounce drop-shadow-lg">
+                    SOS PARACURU
+                </h1>
+                <p class="text-xl sm:text-2xl text-blue-100 tracking-widest mt-2 uppercase font-bold bg-stone-950/75 inline-block px-4 py-1.5 rounded-lg border border-cyan-700/50">
+                    Desafio Ecológico de Carnaval
+                </p>
+            </div>
+
+            <!-- BOTÃO INICIAR E CRÉDITO DE INSPIRAÇÃO -->
+            <div class="text-center mb-8 z-40 relative flex flex-col items-center">
+                <button onclick="goToHistory()" class="btn-retro w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-5 px-12 rounded-lg text-lg tracking-widest border-emerald-700 shadow-xl min-h-[54px] mb-4">
+                    INICIAR JOGO
+                </button>
+                <div class="text-sm text-stone-100 bg-stone-950/80 px-4 py-2 rounded-lg border border-stone-800 shadow">
+                    inspirado no clássico jogo de perguntas "Akinator"
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= TELA DE HISTÓRIA / INTRODUÇÃO ================= -->
+        <div id="screen-history" class="absolute inset-0 z-20 bg-stone-950 p-6 flex flex-col justify-between hidden android-scroll-container">
+            <div class="flex-1 flex flex-col md:flex-row items-center justify-center gap-6 max-w-3xl mx-auto my-auto w-full">
+                
+                <!-- Marlyanne -->
+                <div class="w-40 h-44 bg-stone-800 border-4 border-yellow-500 rounded-lg flex-shrink-0 flex flex-col items-center justify-center p-2 relative shadow-lg">
+                    <svg viewBox="0 0 64 64" class="w-28 h-28">
+                        <path d="M 20 4 H 44 V 8 H 48 V 10 H 52 V 14 H 56 V 24 H 58 V 36 H 56 V 40 H 52 V 44 H 48 V 46 H 44 V 48 H 20 V 46 H 16 V 44 H 12 V 40 H 8 V 36 H 6 V 24 H 8 V 14 H 12 V 10 H 16 V 8 H 20 Z" fill="#171717" />
+                        <path d="M 24 6 H 40 V 10 H 44 V 12 H 48 V 16 H 52 V 20 H 54 V 30 H 52 V 34 H 48 V 38 H 44 V 40 H 40 V 42 H 24 V 40 H 20 V 38 H 16 V 34 H 12 V 30 H 10 V 20 H 12 V 16 H 16 V 12 H 20 V 10 H 24 Z" fill="#2a2a2a" />
+                        <rect x="28" y="42" width="8" height="8" fill="#99552b" />
+                        <rect x="26" y="44" width="12" height="4" fill="#c27a4e" />
+                        <rect x="20" y="20" width="24" height="22" fill="#c27a4e" />
+                        <rect x="20" y="38" width="24" height="4" fill="#99552b" />
+                        <path d="M 20 20 H 44 V 24 H 40 V 26 H 36 V 24 H 28 V 26 H 24 V 24 H 20 Z" fill="#171717" />
+                        <rect x="23" y="28" width="5" height="4" fill="#ffffff" />
+                        <rect x="25" y="28" width="3" height="4" fill="#3f2314" />
+                        <rect x="36" y="28" width="5" height="4" fill="#ffffff" />
+                        <rect x="36" y="28" width="3" height="4" fill="#3f2314" />
+                        <rect x="30" y="33" width="4" height="2" fill="#99552b" />
+                        <rect x="28" y="36" width="8" height="2" fill="#be123c" />
+                        <rect x="18" y="36" width="2" height="4" fill="#eab308" />
+                        <rect x="44" y="36" width="2" height="4" fill="#eab308" />
+                        <path d="M 16 48 H 48 V 64 H 16 Z" fill="#ffffff" />
+                        <path d="M 26 48 H 38 V 50 H 26 Z" fill="#e2e8f0" />
+                        <path d="M 28 48 H 36 V 52 H 28 Z" fill="#99552b" />
+                        <path d="M 12 52 L 16 48 V 64 H 12 Z" fill="#c27a4e" />
+                        <path d="M 48 48 L 52 52 V 64 H 48 Z" fill="#c27a4e" />
+                    </svg>
+                    <span class="absolute bottom-2 bg-yellow-500 text-stone-950 px-3 py-0.5 text-xs font-bold rounded tracking-wider">Marlyanne</span>
+                </div>
+
+                <!-- Balão de Fala -->
+                <div class="flex-1 bg-stone-900 border-4 border-stone-700 rounded-xl p-5 relative w-full">
+                    <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-stone-700 border-b-8 border-b-transparent hidden md:block"></div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-2 tracking-wide uppercase">Marlyanne:</h3>
+                    <p id="history-text" class="pixel-text text-stone-100 text-lg leading-snug">
+                        "Olá, pessoal! O Carnaval de Paracuru acabou há poucas horas. Milhares de pessoas curtiram os blocos, os shows, o mela-mela e as festas espalhadas pela cidade. 
+                        Três amigos aproveitaram a folia até o último minuto, mas agora enfrentam um problemita urgente: eles precisam encontrar um banheiro químico o mais rápido possível. 
+                        Porém, o caminho está cheio de desafios causados pelos resíduos deixados após a festa. 
+                        Para avançar e chegar ao destino antes que seja tarde demais, vocês precisarão demonstrar consciência ambiental e responder corretamente aos desafios que encontrarem pelo caminho!"
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 w-full flex justify-center z-40 relative">
+                <button onclick="goToSetup()" class="btn-retro w-full sm:w-auto bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-10 rounded border-yellow-700 text-sm tracking-wider min-h-[48px]">
+                    AVANÇAR PARA SELEÇÃO ➜
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= TELA DE SELEÇÃO DOS JOGADORES ================= -->
+        <div id="screen-setup" class="absolute inset-0 z-10 bg-stone-950 p-6 flex flex-col justify-between hidden android-scroll-container">
+            <div class="text-center">
+                <h2 class="pixel-title text-2xl text-yellow-400 tracking-wider uppercase mb-4">Cadastro de Foliões</h2>
+                <p class="pixel-text text-stone-300 text-lg">Escreva o nome dos três amigos que precisam correr para o banheiro químico!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto my-auto w-full z-40 relative">
+                <!-- Jogador 1 -->
+                <div class="bg-stone-900 border-4 border-emerald-600 rounded-lg p-4 flex flex-col items-center">
+                    <div class="relative w-24 h-24 mb-3 flex items-center justify-center bg-stone-800 rounded border-2 border-stone-700">
+                        <svg viewBox="0 0 64 64" class="w-20 h-20">
+                            <path d="M 12 6 H 52 V 22 H 12 Z" fill="#2d1a0f" />
+                            <rect x="8" y="10" width="6" height="14" fill="#1b1009" />
+                            <rect x="50" y="10" width="6" height="14" fill="#1b1009" />
+                            <rect x="14" y="6" width="4" height="16" fill="#452715" />
+                            <rect x="46" y="6" width="4" height="16" fill="#452715" />
+                            <rect x="18" y="18" width="28" height="24" fill="#d97706" />
+                            <rect x="18" y="38" width="28" height="4" fill="#b45309" />
+                            <rect x="22" y="24" width="20" height="6" fill="#111827" />
+                            <rect x="24" y="26" width="6" height="4" fill="#f43f5e" />
+                            <rect x="34" y="26" width="6" height="4" fill="#38bdf8" />
+                            <rect x="28" y="34" width="8" height="2" fill="#7f1d1d" />
+                            <path d="M12 42 H52 L48 64 H16 Z" fill="#10b981" />
+                            <rect x="22" y="46" width="20" height="18" fill="#047857" />
+                            <circle cx="32" cy="54" r="5" fill="#eab308" />
+                            <rect x="26" y="52" width="12" height="4" fill="#f43f5e" />
+                        </svg>
+                    </div>
+                    <label class="block text-emerald-400 font-bold mb-1 uppercase tracking-wider text-sm">Folião 1</label>
+                    <input type="text" id="p1-name" value="Kadu" class="w-full bg-stone-800 text-white border-2 border-emerald-600 rounded px-2 py-2 text-center font-bold text-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 min-h-[44px]">
+                </div>
+
+                <!-- Jogador 2 -->
+                <div class="bg-stone-900 border-4 border-blue-600 rounded-lg p-4 flex flex-col items-center">
+                    <div class="relative w-24 h-24 mb-3 flex items-center justify-center bg-stone-800 rounded border-2 border-stone-700">
+                        <svg viewBox="0 0 64 64" class="w-20 h-20">
+                            <circle cx="16" cy="12" r="10" fill="#3f2314" />
+                            <circle cx="48" cy="12" r="10" fill="#3f2314" />
+                            <circle cx="16" cy="12" r="8" fill="#5c3a21" />
+                            <circle cx="48" cy="12" r="8" fill="#5c3a21" />
+                            <path d="M14 14 H50 V24 H14 Z" fill="#3f2314" />
+                            <rect x="18" y="20" width="28" height="22" fill="#fdba74" />
+                            <rect x="18" y="38" width="28" height="4" fill="#e1823c" />
+                            <rect x="23" y="26" width="4" height="4" fill="#000" />
+                            <rect x="25" y="26" width="2" height="2" fill="#fff" />
+                            <rect x="37" y="26" width="4" height="4" fill="#000" />
+                            <rect x="39" y="26" width="2" height="2" fill="#fff" />
+                            <rect x="21" y="30" width="4" height="2" fill="#ec4899" opacity="0.8" />
+                            <rect x="39" y="30" width="4" height="2" fill="#ec4899" opacity="0.8" />
+                            <rect x="28" y="34" width="8" height="2" fill="#be123c" />
+                            <rect x="15" y="30" width="3" height="4" fill="#eab308" />
+                            <rect x="46" y="30" width="3" height="4" fill="#eab308" />
+                            <path d="M12 42 H52 L48 64 H16 Z" fill="#2563eb" />
+                            <rect x="20" y="46" width="24" height="18" fill="#1d4ed8" />
+                            <polygon points="32,46 38,54 26,54" fill="#a855f7" />
+                        </svg>
+                    </div>
+                    <label class="block text-blue-400 font-bold mb-1 uppercase tracking-wider text-sm">Folião 2</label>
+                    <input type="text" id="p2-name" value="Bia" class="w-full bg-stone-800 text-white border-2 border-blue-600 rounded px-2 py-2 text-center font-bold text-lg focus:outline-none focus:ring-2 focus:ring-blue-400 min-h-[44px]">
+                </div>
+
+                <!-- Jogador 3 -->
+                <div class="bg-stone-900 border-4 border-yellow-500 rounded-lg p-4 flex flex-col items-center">
+                    <div class="relative w-24 h-24 mb-3 flex items-center justify-center bg-stone-800 rounded border-2 border-stone-700">
+                        <svg viewBox="0 0 64 64" class="w-20 h-20">
+                            <path d="M14 10 H50 V34 H14 Z" fill="#581c87" />
+                            <path d="M12 16 H16 V32 H12 Z" fill="#ec4899" />
+                            <path d="M48 16 H52 V32 H48 Z" fill="#ec4899" />
+                            <rect x="16" y="6" width="32" height="4" fill="#eab308" />
+                            <rect x="22" y="2" width="4" height="4" fill="#38bdf8" />
+                            <rect x="38" y="2" width="4" height="4" fill="#f43f5e" />
+                            <rect x="18" y="16" width="28" height="24" fill="#ffedd5" />
+                            <rect x="18" y="36" width="28" height="4" fill="#fdba74" />
+                            <rect x="22" y="24" width="4" height="4" fill="#4a044e" />
+                            <rect x="38" y="24" width="4" height="4" fill="#4a044e" />
+                            <rect x="20" y="28" width="4" height="4" fill="#f43f5e" opacity="0.6" />
+                            <rect x="40" y="28" width="4" height="4" fill="#f43f5e" opacity="0.6" />
+                            <rect x="27" y="32" width="10" height="4" fill="#be123c" />
+                            <path d="M12 42 H52 L48 64 H16 Z" fill="#f59e0b" />
+                            <rect x="22" y="46" width="20" height="18" fill="#d97706" />
+                            <circle cx="32" cy="54" r="6" fill="#10b981" />
+                        </svg>
+                    </div>
+                    <label class="block text-yellow-400 font-bold mb-1 uppercase tracking-wider text-sm">Folião 3</label>
+                    <input type="text" id="p3-name" value="Mel" class="w-full bg-stone-800 text-white border-2 border-yellow-500 rounded px-2 py-2 text-center font-bold text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 min-h-[44px]">
+                </div>
+            </div>
+
+            <div class="text-center mt-6 w-full flex justify-center z-40 relative">
+                <button onclick="startGame()" class="btn-retro w-full sm:w-auto bg-rose-600 hover:bg-rose-500 text-white font-bold py-4 px-12 rounded border-rose-800 tracking-wider text-sm min-h-[48px]">
+                    COMEÇAR CORRIDA AMBIENTAL! ➜
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= TELA PRINCIPAL DO JOGO ================= -->
+        <div id="screen-game" class="absolute inset-0 bg-stone-900 p-4 flex flex-col justify-between hidden android-scroll-container">
+            
+            <!-- TOPO: HUD -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 bg-stone-950 p-3 rounded-lg border-2 border-stone-700">
+                <div id="hud-p1" class="border-l-4 border-emerald-500 pl-2 py-1 transition-all duration-300">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold text-emerald-400 text-base" id="hud-p1-name">Jogador 1</span>
+                        <span class="text-xs text-stone-400" id="hud-p1-score">Pontos: 0</span>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Distância do Banheiro:</span>
+                            <span class="font-bold" id="p1-distance-txt">0%</span>
+                        </div>
+                        <div class="progress-container w-full h-3 rounded">
+                            <div id="p1-distance-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Urgência:</span>
+                            <span class="font-bold text-rose-400" id="p1-urgency-txt">Crítica!</span>
+                        </div>
+                        <div class="progress-container w-full h-2 rounded">
+                            <div id="p1-urgency-bar" class="bg-rose-500 h-full transition-all duration-300" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div id="p1-funny-phrase" class="text-center text-rose-400 font-bold text-xs mt-1 h-4 italic"></div>
+                </div>
+
+                <div id="hud-p2" class="border-l-4 border-blue-500 pl-2 py-1 transition-all duration-300">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold text-blue-400 text-base" id="hud-p2-name">Jogador 2</span>
+                        <span class="text-xs text-stone-400" id="hud-p2-score">Pontos: 0</span>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Distância do Banheiro:</span>
+                            <span class="font-bold" id="p2-distance-txt">0%</span>
+                        </div>
+                        <div class="progress-container w-full h-3 rounded">
+                            <div id="p2-distance-bar" class="bg-blue-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Urgência:</span>
+                            <span class="font-bold text-rose-400" id="p2-urgency-txt">Crítica!</span>
+                        </div>
+                        <div class="progress-container w-full h-2 rounded">
+                            <div id="p2-urgency-bar" class="bg-rose-500 h-full transition-all duration-300" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div id="p2-funny-phrase" class="text-center text-rose-400 font-bold text-xs mt-1 h-4 italic"></div>
+                </div>
+
+                <div id="hud-p3" class="border-l-4 border-yellow-500 pl-2 py-1 transition-all duration-300">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold text-yellow-400 text-base" id="hud-p3-name">Jogador 3</span>
+                        <span class="text-xs text-stone-400" id="hud-p3-score">Pontos: 0</span>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Distância do Banheiro:</span>
+                            <span class="font-bold" id="p3-distance-txt">0%</span>
+                        </div>
+                        <div class="progress-container w-full h-3 rounded">
+                            <div id="p3-distance-bar" class="bg-yellow-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-1">
+                        <div class="text-xs text-stone-300 flex justify-between">
+                            <span>Urgência:</span>
+                            <span class="font-bold text-rose-400" id="p3-urgency-txt">Crítica!</span>
+                        </div>
+                        <div class="progress-container w-full h-2 rounded">
+                            <div id="p3-urgency-bar" class="bg-rose-500 h-full transition-all duration-300" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div id="p3-funny-phrase" class="text-center text-rose-400 font-bold text-xs mt-1 h-4 italic"></div>
+                </div>
+            </div>
+
+            <!-- MEIO -->
+            <div class="flex-1 my-4 flex flex-col md:flex-row gap-4 items-stretch justify-center z-40 relative">
+                
+                <div class="w-full md:w-1/3 bg-stone-950 border-4 border-stone-700 rounded-lg p-3 flex flex-row md:flex-col items-center justify-around gap-2 text-center">
+                    <div class="relative">
+                        <svg viewBox="0 0 64 64" class="w-20 h-20 sm:w-32 sm:h-32">
+                            <path d="M 20 4 H 44 V 8 H 48 V 10 H 52 V 14 H 56 V 24 H 58 V 36 H 56 V 40 H 52 V 44 H 48 V 46 H 44 V 48 H 20 V 46 H 16 V 44 H 12 V 40 H 8 V 36 H 6 V 24 H 8 V 14 H 12 V 10 H 16 V 8 H 20 Z" fill="#171717" />
+                            <path d="M 24 6 H 40 V 10 H 44 V 12 H 48 V 16 H 52 V 20 H 54 V 30 H 52 V 34 H 48 V 38 H 44 V 40 H 40 V 42 H 24 V 40 H 20 V 38 H 16 V 34 H 12 V 30 H 10 V 20 H 12 V 16 H 16 V 12 H 20 V 10 H 24 Z" fill="#2a2a2a" />
+                            <rect x="28" y="42" width="8" height="8" fill="#99552b" />
+                            <rect x="26" y="44" width="12" height="4" fill="#c27a4e" />
+                            <rect x="20" y="20" width="24" height="22" fill="#c27a4e" />
+                            <rect x="20" y="38" width="24" height="4" fill="#99552b" />
+                            <path d="M 20 20 H 44 V 24 H 40 V 26 H 36 V 24 H 28 V 26 H 24 V 24 H 20 Z" fill="#171717" />
+                            <rect id="narrator-eye-l" x="23" y="28" width="5" height="4" fill="#ffffff" />
+                            <rect x="25" y="28" width="3" height="4" fill="#3f2314" />
+                            <rect id="narrator-eye-r" x="36" y="28" width="5" height="4" fill="#ffffff" />
+                            <rect x="36" y="28" width="3" height="4" fill="#3f2314" />
+                            <rect x="30" y="33" width="4" height="2" fill="#99552b" />
+                            <path id="narrator-mouth" d="M28 36 H36 V38 H28 Z" fill="#be123c" />
+                            <rect x="18" y="36" width="2" height="4" fill="#eab308" />
+                            <rect x="44" y="36" width="2" height="4" fill="#eab308" />
+                            <path d="M 16 48 H 48 V 64 H 16 Z" fill="#ffffff" />
+                            <path d="M 26 48 H 38 V 50 H 26 Z" fill="#e2e8f0" />
+                            <path d="M 28 48 H 36 V 52 H 28 Z" fill="#99552b" />
+                            <path d="M 12 52 L 16 48 V 64 H 12 Z" fill="#c27a4e" />
+                            <path d="M 48 48 L 52 52 V 64 H 48 Z" fill="#c27a4e" />
+                        </svg>
+                        <div class="bg-stone-800 text-yellow-300 text-xs py-0.5 px-3 rounded-full absolute -bottom-2 left-1/2 -translate-x-1/2 border border-yellow-500 font-bold">
+                            Marlyanne
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 md:flex-initial">
+                        <div class="text-xs text-stone-400 uppercase tracking-widest mt-2">Folião da Vez:</div>
+                        <div id="current-player-banner" class="px-4 py-1.5 rounded-lg text-lg font-bold border-2 inline-block transition-colors duration-300">
+                            FOLIÃO 1
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-2 w-full md:w-2/3 bg-stone-950 border-4 border-stone-700 rounded-lg p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center border-b-2 border-stone-800 pb-2 mb-2">
+                            <span id="question-index" class="text-emerald-400 font-bold tracking-wider uppercase">Situação 1 de 20</span>
+                            <span class="text-xs text-stone-400 bg-stone-900 px-2 py-0.5 rounded">ECO-QUIZ</span>
+                        </div>
+                        <p id="question-situation" class="pixel-text text-yellow-300 text-xl font-semibold mb-2"></p>
+                        <p id="question-prompt" class="pixel-text text-stone-100 text-2xl leading-normal mb-4"></p>
+                    </div>
+
+                    <div id="feedback-box" class="hidden bg-stone-900 border-2 border-dashed p-4 rounded mb-4 text-center z-50">
+                        <p id="feedback-text" class="pixel-text text-lg"></p>
+                        <button onclick="nextTurn()" class="btn-retro w-full bg-emerald-500 hover:bg-emerald-400 text-white text-xs px-6 py-4 mt-4 rounded border-emerald-700 tracking-wider min-h-[48px]">
+                            AVANÇAR CORRIDA ➜
+                        </button>
+                    </div>
+
+                    <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 z-50"></div>
+                </div>
+
+            </div>
+
+            <!-- BASE: Estrada -->
+            <div class="h-16 bg-stone-950 border-2 border-stone-800 rounded-lg relative overflow-hidden flex items-center shrink-0">
+                <div class="absolute inset-x-0 h-1 bg-stone-800 top-1/2 -translate-y-1/2 border-dashed border-2 border-stone-600"></div>
+                
+                <div class="absolute right-4 z-10 flex flex-col items-center">
+                    <svg class="w-12 h-14" viewBox="0 0 64 64">
+                        <rect x="12" y="4" width="40" height="56" fill="#0284c7" stroke="#000" stroke-width="2"/>
+                        <rect x="20" y="14" width="24" height="46" fill="#0369a1" stroke="#000" stroke-width="2"/>
+                        <rect x="28" y="20" width="8" height="6" fill="#ef4444" stroke="#000" stroke-width="1"/>
+                        <text x="30" y="12" font-size="6" fill="#fff" font-weight="bold">WC</text>
+                        <path d="M8 4 H56 L48 0 H16 Z" fill="#0c4a6e" stroke="#000" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- Avatares -->
+                <div id="sprite-p1" class="absolute left-4 transition-all duration-500" style="bottom: 4px; left: 10%;">
+                    <svg class="w-8 h-10" viewBox="0 0 64 64">
+                        <path d="M 16 10 H 48 V 22 H 16 Z" fill="#2d1a0f" />
+                        <rect x="18" y="18" width="28" height="24" fill="#d97706" />
+                        <rect x="20" y="24" width="24" height="6" fill="#111827" />
+                        <path d="M12 34 H52 L48 58 H16 Z" fill="#10b981" stroke="#000" stroke-width="1.5"/>
+                        <rect x="22" y="58" width="4" height="6" fill="#000" />
+                        <rect x="38" y="58" width="4" height="6" fill="#000" />
+                    </svg>
+                </div>
+
+                <div id="sprite-p2" class="absolute left-4 transition-all duration-500" style="bottom: 12px; left: 10%;">
+                    <svg class="w-8 h-10" viewBox="0 0 64 64">
+                        <circle cx="20" cy="12" r="6" fill="#3f2314" />
+                        <circle cx="44" cy="12" r="6" fill="#3f2314" />
+                        <rect x="20" y="14" width="24" height="10" fill="#3f2314" />
+                        <rect x="20" y="18" width="24" height="22" fill="#fdba74" stroke="#000" stroke-width="1.5"/>
+                        <path d="M12 34 H52 L48 58 H16 Z" fill="#2563eb" stroke="#000" stroke-width="1.5"/>
+                        <rect x="22" y="58" width="4" height="6" fill="#000" />
+                        <rect x="38" y="58" width="4" height="6" fill="#000" />
+                    </svg>
+                </div>
+
+                <div id="sprite-p3" class="absolute left-4 transition-all duration-500" style="bottom: 20px; left: 10%;">
+                    <svg class="w-8 h-10" viewBox="0 0 64 64">
+                        <path d="M 16 10 H 48 V 24 H 16 Z" fill="#581c87" />
+                        <rect x="14" y="16" width="4" height="12" fill="#ec4899" />
+                        <rect x="46" y="16" width="4" height="12" fill="#ec4899" />
+                        <rect x="18" y="16" width="28" height="24" fill="#ffedd5" stroke="#000" stroke-width="1.5"/>
+                        <path d="M12 34 H52 L48 58 H16 Z" fill="#f59e0b" stroke="#000" stroke-width="1.5"/>
+                        <rect x="22" y="58" width="4" height="6" fill="#000" />
+                        <rect x="38" y="58" width="4" height="6" fill="#000" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= TELA FINAL ================= -->
+        <div id="screen-gameover" class="absolute inset-0 z-40 bg-stone-950 p-6 flex flex-col justify-between hidden android-scroll-container">
+            <div class="text-center">
+                <h2 class="pixel-title text-3xl text-yellow-300 tracking-wider uppercase mb-2">CORRIDA ENCERRADA!</h2>
+                <div class="bg-stone-900 border-2 border-emerald-500 text-emerald-400 p-2 inline-block rounded font-bold text-lg mb-4">
+                    🎉 <span id="winner-banner-name">FOLIÃO</span> CHEGOU AO BANHEIRO QUÍMICO A TEMPO! 🎉
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-stone-900 border-4 border-stone-700 rounded-lg p-4 flex flex-col md:flex-row items-center gap-4 my-2">
+                <svg viewBox="0 0 64 64" class="w-20 h-20 flex-shrink-0">
+                    <path d="M 20 4 H 44 V 8 H 48 V 10 H 52 V 14 H 56 V 24 H 58 V 36 H 56 V 40 H 52 V 44 H 48 V 46 H 44 V 48 H 20 V 46 H 16 V 44 H 12 V 40 H 8 V 36 H 6 V 24 H 8 V 14 H 12 V 10 H 16 V 8 H 20 Z" fill="#171717" />
+                    <rect x="20" y="24" width="24" height="24" fill="#c27a4e" />
+                    <rect x="23" y="28" width="5" height="4" fill="#ffffff" />
+                    <rect x="25" y="28" width="3" height="4" fill="#3f2314" />
+                    <rect x="36" y="28" width="5" height="4" fill="#ffffff" />
+                    <rect x="36" y="28" width="3" height="4" fill="#3f2314" />
+                    <path d="M 28 36 Q 32 40 36 36" fill="none" stroke="#be123c" stroke-width="2" />
+                    <path d="M 14 48 H 50 V 64 H 14 Z" fill="#ffffff" />
+                </svg>
+                <p id="end-speech" class="pixel-text text-stone-100 text-lg leading-snug">
+                    "Parabéns! Chegou ao seu destino a tempo. Mas lembre-se: manter Paracuru limpa não depende apenas da autarquia, dos varredores de rua ou dos recicladores. Cada pessoa tem um papel importante. O Carnaval é uma das maiores festas da nossa cidade e pode continuar a ser motivo de orgulho para todos quando celebramos com responsabilidade e respeito pelo meio ambiente."
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto w-full bg-stone-900 border-2 border-stone-700 rounded p-4 my-2">
+                <h3 class="pixel-title text-center text-rose-400 text-lg mb-3 tracking-wide uppercase">Placar de Consciência Ecológica</h3>
+                <div class="grid grid-cols-4 gap-2 text-center text-base border-b-2 border-stone-700 pb-2 mb-2 font-bold text-stone-300">
+                    <div>Folião</div>
+                    <div>Acertos</div>
+                    <div>Erros</div>
+                    <div>Score Final</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center text-lg py-1 border-b border-stone-800 text-emerald-400">
+                    <div id="end-p1-name" class="font-bold">Kadu</div>
+                    <div id="end-p1-hits">0</div>
+                    <div id="end-p1-misses">0</div>
+                    <div id="end-p1-score" class="font-bold">0 pts</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center text-lg py-1 border-b border-stone-800 text-blue-400">
+                    <div id="end-p2-name" class="font-bold">Bia</div>
+                    <div id="end-p2-hits">0</div>
+                    <div id="end-p2-misses">0</div>
+                    <div id="end-p2-score" class="font-bold">0 pts</div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center text-lg py-1 text-yellow-400">
+                    <div id="end-p3-name" class="font-bold">Mel</div>
+                    <div id="end-p3-hits">0</div>
+                    <div id="end-p3-misses">0</div>
+                    <div id="end-p3-score" class="font-bold">0 pts</div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 flex justify-center w-full z-50 relative">
+                <button onclick="resetGame()" class="btn-retro w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-4 px-10 rounded border-emerald-700 min-h-[48px]">
+                    JOGAR NOVAMENTE ⟲
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const database = [
+            {
+                id: 1,
+                situation: "Após o mela-mela, uma enorme pilha de garrafas plásticas bloqueia a passagem. Para abrir caminho, precisa de recolher o material.",
+                question: "Em qual lixeira o plástico deve ser descartado?",
+                options: ["Vermelha", "Azul", "Verde", "Amarela"],
+                correct: "Vermelha",
+                hint: "As lixeiras vermelhas servem para Plásticos. Azul é Papel, Verde é Vidro e Amarela é Metal!"
+            },
+            {
+                id: 2,
+                situation: "Há dezenas de latinhas espalhadas pelo chão da praça.",
+                question: "Em qual lixeira os metais devem ser descartados?",
+                options: ["Azul", "Verde", "Amarela", "Vermelha"],
+                correct: "Amarela",
+                hint: "A lixeira amarela é a exclusiva para metais como latinhas de alumínio."
+            },
+            {
+                id: 3,
+                situation: "Panfletos e papéis dos blocos de Carnaval estão espalhados pela rua.",
+                question: "Em qual lixeira o papel deve ser colocado?",
+                options: ["Azul", "Verde", "Vermelha", "Marrom"],
+                correct: "Azul",
+                hint: "Papel e papelão devem ser descartados na lixeira Azul."
+            },
+            {
+                id: 4,
+                situation: "Uma garrafa de vidro está quebrada no meio do caminho.",
+                question: "Qual objeto deve ser utilizado para recolhê-la com segurança?",
+                options: ["Patinho de borracha", "Chinelo", "Pá e vassoura", "Colher"],
+                correct: "Pá e vassoura",
+                hint: "Nunca tente recolher cacos de vidro com as mãos ou usando objetos inadequados. Use sempre pá e vassoura."
+            },
+            {
+                id: 5,
+                situation: "Um folião desatento joga um copinho plástico na calçada da ladeira do Farol.",
+                question: "Uma garrafa plástica jogada na rua pode acabar chegando ao mar?",
+                options: ["Verdadeiro", "Falso"],
+                correct: "Verdadeiro",
+                hint: "As chuvas e o vento levam resíduos das ruas direto para bueiros e rios, desaguando na praia."
+            },
+            {
+                id: 6,
+                situation: "Um turista pergunta sobre as vantagens de separar as embalagens de bebidas.",
+                question: "Reciclar realmente ajuda a reduzir a quantidade de lixo acumulado após grandes eventos?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "A reciclagem devolve a matéria-prima à cadeia produtiva, diminuindo drasticamente os resíduos nos lixões."
+            },
+            {
+                id: 7,
+                situation: "Algumas pessoas defendem que jogar papéis na areia não tem problema, pois o vento e a maré levam embora.",
+                question: "Jogar lixo no chão durante festas não causa problemas porque a prefeitura limpa tudo depois?",
+                options: ["Verdadeiro", "Falso"],
+                correct: "Falso",
+                hint: "A responsabilidade de manter a cidade limpa é de todos. A prefeitura limpa, mas os danos à natureza ocorrem imediatamente."
+            },
+            {
+                id: 8,
+                situation: "Um profissional de limpeza urbana passa trabalhando no meio da multidão cansada.",
+                question: "Separar corretamente os resíduos facilita o trabalho dos garis e catadores?",
+                options: ["Verdade", "Mentira"],
+                correct: "Verdade",
+                hint: "A separação correta previne acidentes (vidro quebrado) e agiliza a coleta seletiva e a reciclagem."
+            },
+            {
+                id: 9,
+                situation: "Paracuru é um dos pontos turísticos mais visitados do Ceará, famosa por suas belas praias e ventos ideais para o kitesurf.",
+                question: "Uma cidade limpa melhora a experiência dos turistas e ajuda a economia local?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Os turistas adoram cidades limpas e bem preservadas. Isso gera emprego, receita e orgulho local."
+            },
+            {
+                id: 10,
+                situation: "Nuvens escuras de chuva se acumulam sobre o centro da cidade.",
+                question: "Após uma chuva, parte do lixo jogado na rua levada para galerias de drenagem pode causar entupimentos?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "O lixo bloqueia a passagem da água, causando inundações em ruas da cidade."
+            },
+            {
+                id: 11,
+                situation: "Tartarugas marinhas desovam nas praias do nosso Ceará.",
+                question: "O lixo plástico próximo à praia pode prejudicar severamente os animais marinhos?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Tartarugas e peixes confundem sacolas plásticas com alimentos (como águas-vivas) e acabam por morrer sufocados."
+            },
+            {
+                id: 12,
+                situation: "Muitas pessoas descartam bitucas de cigarro direto no chão das praças públicas.",
+                question: "Bitucas de cigarro contêm substâncias tóxicas que contaminam o solo e a água?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Uma única bituca de cigarro pode contaminar dezenas de litros de água devido aos produtos químicos do filtro."
+            },
+            {
+                id: 13,
+                situation: "Latinhas de alumínio são consumidas em larga escala no Carnaval de Paracuru.",
+                question: "Latas de alumínio podem ser infinitamente recicladas?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "O alumínio pode ser reciclado infinitas vezes sem perder a qualidade, economizando muita energia na produção."
+            },
+            {
+                id: 14,
+                situation: "Um folião insiste que o mar é gigantesco e 'limpa tudo'.",
+                question: "O mar faz todo o lixo desaparecer naturalmente de forma mágica?",
+                options: ["Verdadeiro", "Falso"],
+                correct: "Falso",
+                hint: "O lixo no oceano não desaparece. Ele fragmenta-se em microplásticos perigosos que entram na cadeia alimentar dos peixes."
+            },
+            {
+                id: 15,
+                situation: "Na rádio local, o locutor convoca a população para participar da iniciativa ecológica de Paracuru.",
+                question: "O que de fato significa a 'Coleta Seletiva'?",
+                options: ["Separar os resíduos por tipo", "Queimar o lixo", "Enterrar resíduos", "Jogar tudo junto"],
+                correct: "Separar os resíduos por tipo",
+                hint: "A Coleta Seletiva é recolher os resíduos previamente separados por tipo (plástico, metal, papel, orgânico)."
+            },
+            {
+                id: 16,
+                situation: "Copos de vidro são deixados perto do calçadão e quebram ao cair.",
+                question: "Vidros quebrados deixados em espaços públicos podem causar acidentes graves a banhistas e animais?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Corta os pés de crianças, banhistas e animais. Se quebrar um vidro, embale-o de forma segura e sinalizada."
+            },
+            {
+                id: 17,
+                situation: "As pousadas de Paracuru querem promover práticas mais verdes na alta estação.",
+                question: "O turismo sustentável busca aproveitar as atrações locais sem degradar o meio ambiente?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Trabalhar em equilíbrio com a natureza garante que o paraíso de Paracuru continue lindo para as próximas gerações."
+            },
+            {
+                id: 18,
+                situation: "Pássaros locais procuram restos de comida nas praças após o desfile do bloco de rua.",
+                question: "O lixo deixado jogado nas ruas e praças pode impactar negativamente a fauna local?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Animais ingerem plásticos ou alimentos estragados, o que causa doenças graves e desequilíbrio ecológico."
+            },
+            {
+                id: 19,
+                situation: "Um vizinho reclama que a varrição não passou na calçada particular dele.",
+                question: "A responsabilidade total de manter a cidade limpa é apenas da prefeitura?",
+                options: ["Verdadeiro", "Falso"],
+                correct: "Falso",
+                hint: "Manter a cidade limpa é um dever partilhado entre governos, cidadãos e visitantes."
+            },
+            {
+                id: 20,
+                situation: "Você está segurando um papelzinho de bala e vê que a lixeira pública está a 10 passos de distância.",
+                question: "Pequenas atitudes individuais ajudam de verdade a preservar as praias e ruas de Paracuru?",
+                options: ["Sim", "Não"],
+                correct: "Sim",
+                hint: "Se cada um dos milhares de foliões fizer a sua parte simples, Paracuru continuará a ser um paraíso limpo e saudável!"
+            }
+        ];
+
+        const funnyPhrases = [
+            "Eu não vou aguentar!",
+            "Cadê esse banheiro?",
+            "A situação está crítica!",
+            "Socorro!",
+            "Segura mais um pouco!",
+            "Ai meu Deus, tá quase saindo!",
+            "Cruza as pernas e foca na ecologia!"
+        ];
+
+        let players = [
+            { id: 1, name: "Kadu", progress: 0, urgency: 100, hits: 0, misses: 0, score: 0, colorClass: "text-emerald-400", borderClass: "border-emerald-500" },
+            { id: 2, name: "Bia", progress: 0, urgency: 100, hits: 0, misses: 0, score: 0, colorClass: "text-blue-400", borderClass: "border-blue-500" },
+            { id: 3, name: "Mel", progress: 0, urgency: 100, hits: 0, misses: 0, score: 0, colorClass: "text-yellow-400", borderClass: "border-yellow-500" }
+        ];
+
+        let currentPlayerIndex = 0;
+        let currentQuestionIndex = 0;
+
+        function goToHistory() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-history').classList.remove('hidden');
+        }
+
+        function goToSetup() {
+            document.getElementById('screen-history').classList.add('hidden');
+            document.getElementById('screen-setup').classList.remove('hidden');
+        }
+
+        function startGame() {
+            const p1 = document.getElementById('p1-name').value.trim() || "Kadu";
+            const p2 = document.getElementById('p2-name').value.trim() || "Bia";
+            const p3 = document.getElementById('p3-name').value.trim() || "Mel";
+
+            players[0].name = p1;
+            players[1].name = p2;
+            players[2].name = p3;
+
+            document.getElementById('hud-p1-name').innerText = p1;
+            document.getElementById('hud-p2-name').innerText = p2;
+            document.getElementById('hud-p3-name').innerText = p3;
+
+            document.getElementById('screen-setup').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            currentPlayerIndex = 0;
+            currentQuestionIndex = 0;
+            updateHUD();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= database.length) {
+                currentQuestionIndex = 0;
+            }
+
+            const activePlayer = players[currentPlayerIndex];
+            
+            const banner = document.getElementById('current-player-banner');
+            banner.innerText = activePlayer.name.toUpperCase();
+            banner.className = `px-4 py-1.5 rounded-lg text-lg font-bold border-2 inline-block transition-colors duration-300 ${activePlayer.colorClass} ${activePlayer.borderClass} bg-stone-950`;
+
+            const item = database[currentQuestionIndex];
+            
+            document.getElementById('question-index').innerText = `Situação ${currentQuestionIndex + 1} de ${database.length}`;
+            document.getElementById('question-situation').innerText = item.situation;
+            document.getElementById('question-prompt').innerText = item.question;
+
+            setNarratorExpression('normal');
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = "";
+            container.style.display = "grid";
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            item.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = "btn-retro text-white font-bold py-4 px-4 rounded text-left border-stone-600 shadow flex items-center gap-3 min-h-[48px]";
+                
+                if (option === "Vermelha") btn.classList.add('lixeira-vermelha');
+                else if (option === "Azul") btn.classList.add('lixeira-azul');
+                else if (option === "Verde") btn.classList.add('lixeira-verde');
+                else if (option === "Amarela") btn.classList.add('lixeira-amarela');
+                else if (option === "Marrom") btn.classList.add('lixeira-marrom');
+                else btn.classList.add('bg-stone-800', 'hover:bg-stone-700');
+
+                btn.innerHTML = `<span class="bg-black/40 rounded px-2 text-xs">◆</span> <span>${option}</span>`;
+                btn.onclick = () => submitAnswer(option);
+                container.appendChild(btn);
+            });
+        }
+
+        function submitAnswer(chosenOption) {
+            const activePlayer = players[currentPlayerIndex];
+            const item = database[currentQuestionIndex];
+            const isCorrect = (chosenOption === item.correct);
+
+            document.getElementById('options-container').style.display = "none";
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                activePlayer.progress = Math.min(100, activePlayer.progress + 20);
+                activePlayer.hits += 1;
+                activePlayer.score += 15;
+                
+                setNarratorExpression('happy');
+
+                feedbackBox.className = "bg-emerald-950/80 border-2 border-emerald-500 p-4 rounded mb-4 text-center z-50 relative";
+                feedbackText.innerHTML = `<span class="text-emerald-400 font-bold block text-2xl mb-1">CORRETO! 🎉</span> 
+                <span class="text-white text-lg">${activePlayer.name} acertou e correu mais perto do banheiro! Marlyanne adorou a consciência ecológica!</span>`;
+
+                document.getElementById(`p${activePlayer.id}-funny-phrase`).innerText = "";
+            } else {
+                activePlayer.progress = Math.max(0, activePlayer.progress - 10);
+                activePlayer.urgency = Math.max(10, activePlayer.urgency - 25);
+                activePlayer.misses += 1;
+                activePlayer.score = Math.max(0, activePlayer.score - 5);
+
+                setNarratorExpression('worried');
+
+                feedbackBox.className = "bg-rose-950/80 border-2 border-rose-500 p-4 rounded mb-4 text-center z-50 relative";
+                feedbackText.innerHTML = `<span class="text-rose-400 font-bold block text-2xl mb-1">ERRADO! ❌</span> 
+                <span class="text-yellow-300 font-semibold block text-base mb-2">Marlyanne explains: ${item.hint}</span>
+                <span class="text-white text-lg">${activePlayer.name} errou, recuou um pouco e o aperto aumentou!</span>`;
+
+                const randomPhrase = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+                document.getElementById(`p${activePlayer.id}-funny-phrase`).innerText = `"${randomPhrase}"`;
+            }
+
+            updateHUD();
+
+            if (activePlayer.progress >= 100) {
+                setTimeout(() => {
+                    endGame(activePlayer);
+                }, 1500);
+            }
+        }
+
+        function setNarratorExpression(type) {
+            const mouth = document.getElementById('narrator-mouth');
+
+            if (type === 'happy') {
+                mouth.setAttribute('d', 'M28 36 Q32 40 36 36');
+                mouth.setAttribute('stroke', '#be123c');
+                mouth.setAttribute('stroke-width', '2');
+                mouth.setAttribute('fill', 'none');
+            } else if (type === 'worried') {
+                mouth.setAttribute('d', 'M28 38 Q32 34 36 38');
+                mouth.setAttribute('stroke', '#991b1b');
+                mouth.setAttribute('stroke-width', '2');
+                mouth.setAttribute('fill', 'none');
+            } else {
+                mouth.setAttribute('d', 'M28 36 H36 V38 H28 Z');
+                mouth.setAttribute('stroke', 'none');
+                mouth.setAttribute('fill', '#be123c');
+            }
+        }
+
+        function nextTurn() {
+            currentQuestionIndex++;
+            currentPlayerIndex = (currentPlayerIndex + 1) % 3;
+            loadQuestion();
+        }
+
+        function updateHUD() {
+            players.forEach(player => {
+                const id = player.id;
+                
+                document.getElementById(`p${id}-distance-txt`).innerText = `${player.progress}%`;
+                document.getElementById(`p${id}-distance-bar`).style.width = `${player.progress}%`;
+
+                const sprite = document.getElementById(`sprite-p${id}`);
+                const calculatedLeft = 5 + (player.progress * 0.8);
+                sprite.style.left = `${calculatedLeft}%`;
+
+                document.getElementById(`p${id}-urgency-txt`).innerText = player.urgency === 100 ? "Seguro" : player.urgency > 50 ? "Apertado!" : "Crítico!";
+                const urgencyBar = document.getElementById(`p${id}-urgency-bar`);
+                urgencyBar.style.width = `${player.urgency}%`;
+
+                if (player.urgency <= 25) {
+                    urgencyBar.className = "bg-rose-600 h-full transition-all duration-300 animate-pulse";
+                } else if (player.urgency <= 60) {
+                    urgencyBar.className = "bg-yellow-500 h-full transition-all duration-300";
+                } else {
+                    urgencyBar.className = "bg-emerald-500 h-full transition-all duration-300";
+                }
+
+                document.getElementById(`hud-p${id}-score`).innerText = `Pontos: ${player.score}`;
+
+                const hudBox = document.getElementById(`hud-p${id}`);
+                if (currentPlayerIndex === id - 1) {
+                    hudBox.className = 'border-l-4 border-yellow-400 pl-2 py-1 bg-stone-900/50 rounded transition-all duration-300';
+                } else {
+                    const color = id === 1 ? 'border-emerald-500' : id === 2 ? 'border-blue-500' : 'border-yellow-500';
+                    hudBox.className = `border-l-4 ${color} pl-2 py-1 transition-all duration-300`;
+                }
+            });
+        }
+
+        function endGame(winner) {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-gameover').classList.remove('hidden');
+
+            document.getElementById('winner-banner-name').innerText = winner.name.toUpperCase();
+
+            players.forEach(p => {
+                document.getElementById(`end-p${p.id}-name`).innerText = p.name;
+                document.getElementById(`end-p${p.id}-hits`).innerText = p.hits;
+                document.getElementById(`end-p${p.id}-misses`).innerText = p.misses;
+                document.getElementById(`end-p${p.id}-score`).innerText = `${p.score} pts`;
+            });
+        }
+
+        function resetGame() {
+            players.forEach(p => {
+                p.progress = 0;
+                p.urgency = 100;
+                p.hits = 0;
+                p.misses = 0;
+                p.score = 0;
+            });
+            
+            document.getElementById('p1-funny-phrase').innerText = "";
+            document.getElementById('p2-funny-phrase').innerText = "";
+            document.getElementById('p3-funny-phrase').innerText = "";
+
+            document.getElementById('screen-gameover').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
